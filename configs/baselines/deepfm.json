@@ -1,0 +1,12 @@
+{
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 0.001,
+  "l2": 1e-05,
+  "patience": 10,
+  "seed_by_protocol": {
+    "system_cold": 20261024,
+    "component_cold": 20261024,
+    "random": 20261024
+  }
+}

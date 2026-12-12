@@ -1,0 +1,36 @@
+{
+  "domain": "IL",
+  "stage": "IDAC",
+  "model_config": "il_model.json",
+  "solver_config": "il_solver.json",
+  "seed_by_protocol": {
+    "random": 20260821,
+    "component_cold": 20260908,
+    "system_cold": 20260908
+  },
+  "epochs": 500,
+  "batch_size": 128,
+  "points_per_system": 4,
+  "system_weight_power": 0.5,
+  "system_count_cap": 16,
+  "steps_per_epoch": 320,
+  "activity_idac_batch_fraction": 1.0,
+  "tieline_batch_fraction": 0.0,
+  "epoch_reference_task": "all",
+  "max_task_oversample_factor": 4.0,
+  "lr": 0.0003,
+  "weight_decay": 1e-06,
+  "lr_scheduler": "reduce_on_plateau",
+  "lr_reduce_factor": 0.7,
+  "lr_reduce_patience": 8,
+  "lr_reduce_min_delta": 0.0001,
+  "min_lr": 1e-06,
+  "grad_clip_norm": 2.0,
+  "early_stopping_patience": 40,
+  "early_stopping_min_delta": 0.0001,
+  "validation_monitor": "mae",
+  "objective": {
+    "loss_type": "huber",
+    "huber_delta": 1.0
+  }
+}

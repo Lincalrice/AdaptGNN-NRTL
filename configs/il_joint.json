@@ -1,0 +1,47 @@
+{
+  "domain": "IL",
+  "stage": "joint",
+  "model_config": "il_model.json",
+  "solver_config": "il_solver.json",
+  "seed_by_protocol": {
+    "random": 20260821,
+    "component_cold": 20260908,
+    "system_cold": 20260908
+  },
+  "epochs": 300,
+  "batch_size": 16,
+  "points_per_system": 4,
+  "system_weight_power": 0.5,
+  "system_count_cap": 16,
+  "steps_per_epoch": 0,
+  "activity_idac_batch_fraction": 0.5,
+  "tieline_batch_fraction": 0.5,
+  "epoch_reference_task": "tieline",
+  "max_task_oversample_factor": 0.0,
+  "lr": 2e-05,
+  "weight_decay": 1e-06,
+  "lr_scheduler": "reduce_on_plateau",
+  "lr_reduce_factor": 0.7,
+  "lr_reduce_patience": 8,
+  "lr_reduce_min_delta": 0.0001,
+  "min_lr": 1e-06,
+  "grad_clip_norm": 2.0,
+  "early_stopping_patience": 40,
+  "early_stopping_min_delta": 0.0001,
+  "validation_monitor": "prediction_endpoint_risk",
+  "finetune_warmup_epochs": 5,
+  "finetune_warmup_start_factor": 0.1,
+  "objective": {
+    "tpd_num_random": 32,
+    "tpd_tolerance": 1e-07,
+    "flash": {
+      "grid_points": 2001,
+      "ternary_simplex_subdivisions": 60,
+      "ternary_phase_fraction_points": 31,
+      "ternary_refinement_levels": 6,
+      "candidate_chunk_size": 64,
+      "temperature": 0.001,
+      "tie_break": 1e-06
+    }
+  }
+}

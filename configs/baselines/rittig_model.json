@@ -1,0 +1,17 @@
+{
+  "num_node_features": 22,
+  "num_edge_features": 6,
+  "share_embedding": false,
+  "conv_type": "GINEConv",
+  "num_convs": 2,
+  "use_gru": true,
+  "dim_fingerprint": 64,
+  "pool_type": "add",
+  "num_channel_layers": 2,
+  "dim_channel": 256,
+  "interaction_function": "cat",
+  "dim_interaction_layers": 128,
+  "activation": "LeakyReLU",
+  "dropout": 0.0,
+  "multi_gru": false
+}

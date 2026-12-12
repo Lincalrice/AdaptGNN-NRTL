@@ -1,0 +1,5 @@
+{
+  "Embedding_ChemBERT": 384,
+  "nodes": 96,
+  "gamma": 100
+}

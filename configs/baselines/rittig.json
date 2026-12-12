@@ -1,0 +1,18 @@
+{
+  "epochs": 300,
+  "batch_size": 64,
+  "lr": 0.001,
+  "early_stopping_patience": 25,
+  "early_stopping_min_delta": 0.0001,
+  "lr_factor": 0.8,
+  "lr_patience": 3,
+  "temperature_scaler": {
+    "center": 288.15,
+    "scale": 160.0
+  },
+  "seed_by_protocol": {
+    "system_cold": 20260821,
+    "component_cold": 20260825,
+    "random": 20260821
+  }
+}

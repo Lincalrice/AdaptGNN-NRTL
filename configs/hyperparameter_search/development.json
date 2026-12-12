@@ -1,0 +1,95 @@
+{
+  "protocol": "system_cold",
+  "fold": 0,
+  "experiments": {
+    "des_adaptgnn": {
+      "idac": {
+        "metric": "val_idac_mae",
+        "candidates": {
+          "C01": { "lr": 0.0001, "weight_decay": 1e-06 },
+          "C02": { "lr": 0.0001, "weight_decay": 1e-05 },
+          "C03": { "lr": 0.0003, "weight_decay": 1e-06 },
+          "C04": { "lr": 0.0003, "weight_decay": 1e-05 },
+          "C05": { "lr": 0.0006, "weight_decay": 1e-06 },
+          "C06": { "lr": 0.0006, "weight_decay": 1e-05 }
+        }
+      },
+      "joint": {
+        "metric": "val_prediction_endpoint_risk",
+        "candidates": {
+          "C01": { "lr": 1e-05, "weight_decay": 1e-06 },
+          "C02": { "lr": 2e-05, "weight_decay": 1e-06 },
+          "C03": { "lr": 5e-05, "weight_decay": 1e-06 }
+        }
+      }
+    },
+    "des_deepfm": {
+      "idac": {
+        "metric": "val_idac_mae",
+        "candidates": {
+          "C01": { "l2": 1e-05, "lr": 0.0003 },
+          "C02": { "l2": 0.0001, "lr": 0.0003 },
+          "C03": { "l2": 1e-05, "lr": 0.001 },
+          "C04": { "l2": 0.0001, "lr": 0.001 },
+          "C05": { "l2": 1e-05, "lr": 0.003 },
+          "C06": { "l2": 0.0001, "lr": 0.003 }
+        }
+      }
+    },
+    "il_adaptgnn": {
+      "idac": {
+        "metric": "val_idac_mae",
+        "candidates": {
+          "C01": { "lr": 0.0001, "weight_decay": 1e-06 },
+          "C02": { "lr": 0.0001, "weight_decay": 1e-05 },
+          "C03": { "lr": 0.0003, "weight_decay": 1e-06 },
+          "C04": { "lr": 0.0003, "weight_decay": 1e-05 },
+          "C05": { "lr": 0.0006, "weight_decay": 1e-06 },
+          "C06": { "lr": 0.0006, "weight_decay": 1e-05 }
+        }
+      },
+      "joint": {
+        "metric": "val_prediction_endpoint_risk",
+        "candidates": {
+          "C01": { "lr": 1e-05, "weight_decay": 1e-06 },
+          "C02": { "lr": 2e-05, "weight_decay": 1e-06 },
+          "C03": { "lr": 5e-05, "weight_decay": 1e-06 }
+        }
+      }
+    },
+    "il_hanna": {
+      "idac": {
+        "metric": "weighted_data_loss",
+        "candidates": {
+          "A01": { "max_lr": 0.001, "w_lips": 0.00025 },
+          "A02": { "max_lr": 0.001, "w_lips": 0.0005 },
+          "A03": { "max_lr": 0.003, "w_lips": 0.00025 },
+          "A04": { "max_lr": 0.003, "w_lips": 0.0005 },
+          "A05": { "max_lr": 0.01, "w_lips": 0.00025 },
+          "A06": { "max_lr": 0.01, "w_lips": 0.0005 }
+        }
+      },
+      "joint": {
+        "metric": "weighted_data_loss",
+        "candidates": {
+          "B01": { "max_lr": 0.001 },
+          "B02": { "max_lr": 0.003 },
+          "B03": { "max_lr": 0.01 }
+        }
+      }
+    },
+    "il_rittig": {
+      "idac": {
+        "metric": "val_idac_mae",
+        "candidates": {
+          "C01": { "batch_size": 32, "lr": 0.0001 },
+          "C02": { "batch_size": 64, "lr": 0.0001 },
+          "C03": { "batch_size": 32, "lr": 0.001 },
+          "C04": { "batch_size": 64, "lr": 0.001 },
+          "C05": { "batch_size": 32, "lr": 0.01 },
+          "C06": { "batch_size": 64, "lr": 0.01 }
+        }
+      }
+    }
+  }
+}

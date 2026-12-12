@@ -1,0 +1,33 @@
+{
+  "fixed": {
+    "seed": 20260908,
+    "batch_size": 512,
+    "microbatch_size": 16,
+    "epochs": 200,
+    "min_selection_epoch": 50,
+    "weight_decay": 0.01,
+    "w_gibbs": 0.001,
+    "w_lle": 2.0,
+    "w_lips": 0.0005,
+    "flash_phase_fraction": 0.5,
+    "discomax_grid_points": 2001,
+    "discomax_ternary_simplex_subdivisions": 60,
+    "discomax_ternary_phase_fraction_points": 31,
+    "discomax_ternary_refinement_levels": 6,
+    "discomax_temperature_start": 0.001,
+    "discomax_candidate_chunk_size": 64,
+    "discomax_tie_break": 1e-06
+  },
+  "idac": {
+    "max_lr": 0.003,
+    "w_lips": 0.0005
+  },
+  "joint": {
+    "max_lr": 0.01
+  },
+  "seed_by_protocol": {
+    "random": 20260821,
+    "system_cold": 20260908,
+    "component_cold": 20260908
+  }
+}

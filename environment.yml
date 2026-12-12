@@ -1,0 +1,16 @@
+name: adaptgnn-nrtl
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - torch>=2.1
+      - torch-geometric>=2.5
+      - numpy
+      - pandas
+      - pyarrow
+      - scipy
+      - scikit-learn
+      - rdkit
+      - matplotlib
