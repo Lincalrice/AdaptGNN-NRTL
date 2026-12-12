@@ -1,0 +1,11 @@
+{
+  "solver": {
+    "binary_grid_points": 1001,
+    "ternary_subdivisions": 40,
+    "max_iterations": 12,
+    "tolerance": 1e-07
+  },
+  "activity_batch_size": 16,
+  "lle_batch_size": 8192,
+  "embedding_batch_size": 64
+}
