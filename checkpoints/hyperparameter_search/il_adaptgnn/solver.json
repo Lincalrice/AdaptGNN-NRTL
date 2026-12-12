@@ -1,0 +1,8 @@
+{
+  "solver": {
+    "binary_grid_points": 1001,
+    "ternary_subdivisions": 40,
+    "max_iterations": 12,
+    "tolerance": 1e-07
+  }
+}

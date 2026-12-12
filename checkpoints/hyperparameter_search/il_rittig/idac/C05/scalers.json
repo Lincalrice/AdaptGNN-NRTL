@@ -1,0 +1,6 @@
+{
+  "temperature_scaler": {
+    "center": 288.15,
+    "scale": 160.0
+  }
+}
