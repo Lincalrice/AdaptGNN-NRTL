@@ -81,6 +81,7 @@ Expand a folder below to browse the repository contents. All paths are relative 
 - [configs/](configs/) — JSON configuration files.
   - [il_idac.json](configs/il_idac.json), [il_joint.json](configs/il_joint.json), [il_model.json](configs/il_model.json), [il_solver.json](configs/il_solver.json) — IL training stages, architecture, and equilibrium solver settings.
   - [des_idac.json](configs/des_idac.json), [des_joint.json](configs/des_joint.json), [des_model.json](configs/des_model.json), [des_solver.json](configs/des_solver.json) — DES training stages, architecture, and equilibrium solver settings.
+  - [ilanddes_idac.json](configs/ilanddes_idac.json), [ilanddes_joint.json](configs/ilanddes_joint.json), [ilanddes_model.json](configs/ilanddes_model.json), [ilanddes_solver.json](configs/ilanddes_solver.json) — Pooled cross-class IL+DES training stages, architecture, and equilibrium solver settings.
   - [baselines/](configs/baselines/) — Hyperparameters and architectures for Rittig, DeepFM (including the 126-fragment basis), and HANNA.
   - [ablations/](configs/ablations/) — `no_projection` and `with_projection` Adapt architecture ablation configs for IL and DES.
   - [hyperparameter_search/development.json](configs/hyperparameter_search/development.json) — Validation-fold search grids for all five model/domain groups.
@@ -88,12 +89,13 @@ Expand a folder below to browse the repository contents. All paths are relative 
 </details>
 
 <details>
-<summary>datasets/ — Curated IL/DES tables, precomputed features, and fixed 10-fold splits</summary>
+<summary>datasets/ — Curated IL/DES/ILandDES tables, precomputed features, and fixed 10-fold splits</summary>
 
 - [datasets/](datasets/) — Experimental data and splits; see [datasets/README.md](datasets/README.md) for full schemas.
   - [IL/](datasets/IL/) — `activity.parquet`, `tieline.parquet`, `graphs.pt`, and `hanna_embeddings.npz`.
   - [DES/](datasets/DES/) — `activity.parquet`, `tieline.parquet`, `graphs.pt`, and `deepfm_features.pt`.
-  - [splits/](datasets/splits/) — Fixed 10-fold assignments (`random`, `system_cold`, `component_cold`, `fold_00`–`fold_09`) with fold scalers for IL and DES.
+  - [ILandDES/](datasets/ILandDES/) — Pooled cross-class `activity.parquet` (51,698 rows), `tieline.parquet` (14,949 rows), and `graphs.pt` (493 graphs).
+  - [splits/](datasets/splits/) — Fixed 10-fold assignments (`random`, `system_cold`, `component_cold`, `fold_00`–`fold_09`) with fold scalers for IL and DES, plus leakage-free cross-library `ILandDES/` splits (`system_cold`, `component_cold`).
 
 </details>
 
@@ -102,6 +104,7 @@ Expand a folder below to browse the repository contents. All paths are relative 
 
 - [checkpoints/](checkpoints/) — Pure CPU `state_dict` checkpoints and scalers organized by domain, model, stage, protocol, and fold.
   - `IL/AdaptGNN-NRTL/` & `DES/AdaptGNN-NRTL/` — 10-fold `IDAC` and `joint` checkpoints with `model_config.json` and `solver.json`.
+  - `ILandDES/AdaptGNN-NRTL/` — 10-fold pooled cross-class IL+DES `IDAC` and `joint` checkpoints (`system_cold` and `component_cold`, 40 weights) with `model_config.json` and `solver.json`, evaluable on `datasets/ILandDES` (combined IL+DES splits) or directly on `datasets/DES` (`datasets/splits/DES`).
   - `IL/HANNA/` — 10-fold `IDAC` and `joint` checkpoints, `architecture.json`, `solver.json`, and local `ChemBERTa/` encoder weights.
   - `IL/Rittig/` & `DES/DeepFM/` — 10-fold `IDAC` checkpoints and preprocessing/scaler files.
   - `hyperparameter_search/` — Validation-fold candidate checkpoints for `il_adaptgnn`, `des_adaptgnn`, `il_hanna`, `il_rittig`, and `des_deepfm`.
@@ -174,8 +177,9 @@ Phase compositions follow the input component order; swapping the two phase labe
 | --- | ---: | ---: | --- |
 | IL (`datasets/IL/`) | 48,486 | 10,990 | `graphs.pt` (390 graphs), `hanna_embeddings.npz` (459 molecules) |
 | DES (`datasets/DES/`) | 3,829 | 4,651 | `graphs.pt` (196 graphs), `deepfm_features.pt` |
+| Pooled IL+DES (`datasets/ILandDES/`) | 51,698 | 14,949 | `graphs.pt` (493 graphs); `47,869 IL + 3,829 DES` IDACs, `10,298 IL + 4,651 DES` tie lines |
 
-Fixed 10-fold splits (`fold_00`–`fold_09`) under `datasets/splits/` cover `random`, `system_cold`, and `component_cold` protocols for both domains. Full column definitions, mole/mass-fraction basis details, and instructions for preparing custom datasets (`python -m Data.featurize` and `python -m Data.splits`) are documented in [datasets/README.md](datasets/README.md).
+Fixed 10-fold splits (`fold_00`–`fold_09`) under `datasets/splits/` cover `random`, `system_cold`, and `component_cold` protocols for IL and DES, and leakage-free cross-library `system_cold` and `component_cold` splits for `ILandDES`. Full column definitions, mole/mass-fraction basis details, and instructions for preparing custom datasets (`python -m Data.featurize` and `python -m Data.splits`) are documented in [datasets/README.md](datasets/README.md).
 
 ## Training and inference
 
@@ -187,7 +191,7 @@ python train.py --config configs/il_idac.json --dataset datasets/IL --split data
 python train.py --config configs/il_joint.json --dataset datasets/IL --split datasets/splits/IL/system_cold/fold_00 --protocol system_cold --fold 0 --output runs/IL/AdaptGNN-NRTL
 ```
 
-For DES, use `configs/des_idac.json`, `configs/des_joint.json`, `datasets/DES`, and `datasets/splits/DES`. Each stage config defines the learning rate, sampling schedule, loss objective, validation monitor (`mae` for IDAC; `prediction_endpoint_risk` for joint), and early-stopping criterion.
+For DES, use `configs/des_idac.json`, `configs/des_joint.json`, `datasets/DES`, and `datasets/splits/DES`. For pooled cross-class IL+DES training, use `configs/ilanddes_idac.json`, `configs/ilanddes_joint.json`, `datasets/ILandDES`, and `datasets/splits/ILandDES` (`system_cold` or `component_cold`). Each stage config defines the learning rate, sampling schedule, loss objective, validation monitor (`mae` for IDAC; `prediction_endpoint_risk` for joint), and early-stopping criterion.
 
 To train on a custom dataset, build tables and `graphs.pt` with `python -m Data.featurize`, generate splits with `python -m Data.splits`, and pass the resulting directories via `--dataset` and `--split` (optionally supplying `--model-config` or `--solver-config`). Use `--init path/to/best_model.pt` for explicit initialization, and `--steps-per-epoch 0` to derive the epoch budget from dataset size.
 
@@ -222,6 +226,8 @@ for domain in IL DES; do
   done
 done
 ```
+
+For pooled cross-class IL+DES evaluation (`system_cold` and `component_cold`), point `--checkpoint` to `checkpoints/ILandDES/AdaptGNN-NRTL/<stage>/<protocol>/fold_<i>` with either `--data datasets/ILandDES --split-dir datasets/splits/ILandDES/<protocol>/fold_<i>` (combined IL+DES test sets) or `--data datasets/DES --split-dir datasets/splits/DES/<protocol>/fold_<i>` (DES-only evaluation on the identical DES test folds).
 
 Summarize per-fold and pooled metrics and generate cumulative endpoint-coverage curves:
 

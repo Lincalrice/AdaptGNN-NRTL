@@ -4,12 +4,13 @@
 | --- | ---: | ---: | --- |
 | IL | 48,486 | 10,990 | ILThermo binary and mixed-solvent IDACs, ILThermo LLE tie lines and paired phase compositions, and ThermoML organic binary data |
 | DES | 3,829 | 4,651 | Literature articles and theses reporting DES activity coefficients or liquid–liquid phase compositions |
+| ILandDES | 51,698 | 14,949 | Pooled cross-class dataset combining IL-containing records (`47,869` IDACs, `10,298` LLE tie lines, excluding IL-free organic binaries) with all DES records (`3,829` IDACs, `4,651` LLE tie lines) |
 
-The IL dataset also includes ordinary organic mixtures. In the IL tables, `source_dataset` identifies the source collection and `metadata_json` stores available database entry IDs, references, titles, or DOIs. DES tables retain available DOIs (`doi`) and public source URLs (`source_url`) for non-DOI theses.
+The IL dataset also includes ordinary organic mixtures. In the IL tables, `source_dataset` identifies the source collection and `metadata_json` stores available database entry IDs, references, titles, or DOIs. DES tables retain available DOIs (`doi`) and public source URLs (`source_url`) for non-DOI theses. The `ILandDES` tables include a `domain` column (`IL` or `DES`) for stratified evaluation.
 
 ## Files and schema
 
-Each dataset directory (`datasets/IL/`, `datasets/DES/`) contains `activity.parquet`, `tieline.parquet`, and `graphs.pt`. `graphs.pt` stores unscaled PyTorch Geometric graphs keyed by canonical SMILES and molecular role (`neutral`, `cation`, `anion`, `hba`, `hbd`). Additional baseline feature files are `datasets/DES/deepfm_features.pt` (DeepFM) and `datasets/IL/hanna_embeddings.npz` (459 precomputed molecular embeddings for HANNA, paired with `hanna_scalers.json` in each IL split fold).
+Each dataset directory (`datasets/IL/`, `datasets/DES/`, `datasets/ILandDES/`) contains `activity.parquet`, `tieline.parquet`, and `graphs.pt`. `graphs.pt` stores unscaled PyTorch Geometric graphs keyed by canonical SMILES and molecular role (`neutral`, `cation`, `anion`, `hba`, `hbd`). Additional baseline feature files are `datasets/DES/deepfm_features.pt` (DeepFM) and `datasets/IL/hanna_embeddings.npz` (459 precomputed molecular embeddings for HANNA, paired with `hanna_scalers.json` in each IL split fold).
 
 | Column | Meaning |
 | --- | --- |
@@ -28,7 +29,7 @@ Composition JSON payloads map `x1`, `x2`, … in component order. All IL tie-lin
 
 ## Cross-validation splits
 
-`datasets/splits/<IL|DES>/<protocol>/fold_00` through `fold_09` store fixed 10-fold assignments for both tasks. Each split parquet file contains `sample_id`, `split` (`train`, `val`, or `test`), and `position` (row order within each partition). Every fold assigns each row in the corresponding task table to exactly one partition.
+`datasets/splits/<IL|DES>/<protocol>/fold_00` through `fold_09` store fixed 10-fold assignments for all three protocols (`random`, `system_cold`, `component_cold`), and `datasets/splits/ILandDES/<system_cold|component_cold>/fold_00` through `fold_09` store the leakage-free cross-library pooled assignments (preserving the exact DES fold partitions while excluding IL records containing held-out DES ordinary solutes from IL training). Each split parquet file contains `sample_id`, `split` (`train`, `val`, or `test`), and `position` (row order within each partition). Every fold assigns each row in the corresponding task table to exactly one partition.
 
 | Protocol | Holdout unit |
 | --- | --- |
