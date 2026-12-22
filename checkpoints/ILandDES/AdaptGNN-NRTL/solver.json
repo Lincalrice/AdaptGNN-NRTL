@@ -1,0 +1,17 @@
+{
+  "solver": {
+    "binary_grid_points": 1001,
+    "ternary_subdivisions": 40,
+    "max_iterations": 12,
+    "tolerance": 1e-07
+  },
+  "multicomponent_solver": {
+    "discomax_grid_points": 2001,
+    "discomax_ternary_simplex_subdivisions": 60,
+    "discomax_ternary_phase_fraction_points": 31,
+    "discomax_ternary_refinement_levels": 6,
+    "discomax_temperature_min": 0.0001,
+    "discomax_tie_break": 1e-06,
+    "discomax_candidate_chunk_size": 64
+  }
+}
